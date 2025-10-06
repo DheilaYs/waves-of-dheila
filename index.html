@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portofolio — Dheila Yosa Chintaka</title>
+  <meta name="author" content="Dheila Yosa Chintaka">
+  <style>
+    /* ========== Theme & Base ========== */
+    :root{
+      --blue-light:#CFF5FF;
+      --mid-blue:#7EC8F3;
+      --deep-blue:#1D3557;
+      --glass: rgba(255,255,255,0.72);
+      --overlay: rgba(8,28,56,0.62);
+      --muted:#516f7a;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, Poppins, system-ui, -apple-system; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+    body{
+      background:linear-gradient(120deg,var(--blue-light), #D6EEFF, var(--mid-blue));
+      background-size:300% 300%;
+      animation:bgShift 18s ease-in-out infinite;
+      color:var(--deep-blue);
+      overflow-y:auto;
+      -webkit-overflow-scrolling:touch;
+    }
+    @keyframes bgShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+    /* ========== Fixed background & particles ========== */
+    .bg-layer{position:fixed;inset:0;z-index:-5;pointer-events:none}
+    .bg-gradient{position:absolute;inset:0;filter:contrast(1.02);opacity:0.98}
+    canvas#particles{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-4}
+
+    /* ========== Header (nav) ========== */
+    header.sitebar{
+      position:fixed;left:50%;transform:translateX(-50%);top:18px;
+      z-index:60;width:min(1100px,94%);display:flex;justify-content:space-between;align-items:center;padding:10px 14px;
+      border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.65),rgba(255,255,255,0.58));
+      backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(13,40,86,0.06);
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand .logo{width:44px;height:44px;border-radius:10px;overflow:hidden;flex-shrink:0}
+    .brand .logo img{width:100%;height:100%;object-fit:cover}
+    .brand .info{line-height:1}
+    .brand .name{font-weight:700;color:var(--deep-blue)}
+    .brand .role{font-size:12px;color:var(--muted)}
+
+    nav.buttons{display:flex;gap:8px;align-items:center}
+    .nav-btn{background:transparent;border:none;padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer;color:var(--deep-blue);transition:transform .18s,box-shadow .18s}
+    .nav-btn:hover{transform:translateY(-6px);box-shadow:0 10px 22px rgba(13,40,86,0.06)}
+
+    .controls{display:flex;gap:10px;align-items:center}
+    .toggle{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.7);font-weight:600}
+    .toggle input{accent-color:var(--deep-blue)}
+
+    /* ========== Page layout ========== */
+    main.site-wrap{max-width:1100px;margin:0 auto;padding:120px 20px 80px}
+    section.page{min-height:80vh;padding:60px 0;display:flex;align-items:center}
+    .card{
+      width:min(1100px,96%);margin:0 auto;background:linear-gradient(180deg,rgba(255,255,255,0.74),rgba(255,255,255,0.68));
+      backdrop-filter:blur(10px);border-radius:16px;padding:28px;box-shadow:0 20px 60px rgba(13,40,86,0.06);
+      display:grid;grid-template-columns:1fr 360px;gap:26px;align-items:start;
+    }
+    @media (max-width:980px){ .card{grid-template-columns:1fr;padding:20px} }
+
+    /* ========== Left content ========== */
+    .profile{display:flex;flex-direction:column;gap:12px}
+    .avatar{width:170px;height:170px;border-radius:18px;overflow:hidden;border:6px solid rgba(255,255,255,0.84);box-shadow:0 18px 50px rgba(13,40,86,0.06)}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    h1.main{font-family:'Playfair Display', serif;font-size:2.4rem;margin:0;color:var(--deep-blue)}
+    p.lead{margin:6px 0;color:var(--muted);line-height:1.55}
+
+    .quick{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .quick a{padding:9px 14px;border-radius:10px;background:transparent;border:1px solid rgba(29,53,87,0.06);text-decoration:none;color:var(--deep-blue);font-weight:700;transition:transform .16s}
+    .quick a:hover{transform:translateY(-6px)}
+
+    /* ========== Right meta ========== */
+    .meta{display:flex;flex-direction:column;gap:12px}
+    .card-mini{background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0.86));padding:14px;border-radius:12px;box-shadow:0 10px 30px rgba(13,40,86,0.04)}
+    .tag{padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--mid-blue),var(--deep-blue));color:white;font-weight:700}
+
+    /* ========== Projects / Certificates ========== */
+    .projects{display:grid;gap:18px}
+    @media (min-width:900px){ .projects{grid-template-columns:repeat(3,1fr)} }
+    .proj{background:linear-gradient(180deg,rgba(255,255,255,0.98),rgba(255,255,255,0.96));padding:8px;border-radius:12px;border:1px solid rgba(13,40,86,0.04);cursor:pointer;opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+    .proj.visible{opacity:1;transform:none}
+    .proj img{display:block;width:100%;height:180px;object-fit:cover;border-radius:8px}
+
+    /* ========== Hobi & Minat styles ========== */
+    .hobi-box{display:flex;flex-direction:column;gap:18px;padding:6px 2px}
+    .hobi-item{position:relative;padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.93),rgba(255,255,255,0.9));box-shadow:0 10px 26px rgba(13,40,86,0.04)}
+    .hobi-title{font-weight:800;color:var(--deep-blue);display:flex;align-items:center;gap:10px}
+    .hobi-sub{color:var(--muted);margin-top:8px}
+
+    /* plane animation (above Travelling) */
+    .plane-wrap{position:relative;height:84px;overflow:visible}
+    .plane-track{position:absolute;left:-20%;right:-20%;top:10%;height:30px;pointer-events:none}
+    .plane{
+      position:absolute;left:-12%;top:0;width:110px;height:40px;filter:drop-shadow(0 6px 18px rgba(30,100,180,0.15));
+      transform:translate3d(0,0,0);
+      animation:planeFly 10s linear infinite;
+    }
+    @keyframes planeFly{
+      0%{left:-18%;opacity:0;transform:translateY(0) scale(0.95) rotate(-2deg)}
+      8%{opacity:1}
+      50%{left:50%;transform:translateY(-6px) scale(1.02) rotate(2deg)}
+      92%{opacity:1}
+      100%{left:118%;opacity:0;transform:translateY(0) scale(0.95) rotate(2deg)}
+    }
+    .plane svg{width:100%;height:100%;display:block}
+    .plane .glow{filter:blur(6px);opacity:0.28}
+
+    /* wave animation (below Renang) */
+    .wave-wrap{position:relative;height:64px;overflow:hidden}
+    .waves{position:absolute;left:0;right:0;bottom:0;height:100%}
+    .wave{position:absolute;left:0;right:0;bottom:0;height:100%;background-repeat:repeat-x;background-size:700px 64px;opacity:0.85;filter:blur(0.4px)}
+    .wave.wave1{background-image:linear-gradient(0deg, rgba(255,255,255,0.06), rgba(255,255,255,0.06)), url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"700\" height=\"64\" viewBox=\"0 0 700 64\"><path fill=\"%23bfefff\" d=\"M0 24c40 16 80 -16 120 -6 40 10 80 40 120 26 40 -14 80 -56 120 -34 40 22 80 54 120 40 40 -14 80 -56 120 -34 40 22 80 54 120 40V64H0z\"/></svg>'); animation:waveMove 10s linear infinite;}
+    .wave.wave2{background-image:linear-gradient(0deg, rgba(255,255,255,0.04), rgba(255,255,255,0.04)), url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"700\" height=\"64\" viewBox=\"0 0 700 64\"><path fill=\"%2377c9f9\" d=\"M0 32c40 12 80 -32 120 -22 40 10 80 36 120 22 40 -14 80 -56 120 -34 40 22 80 54 120 40 40-14 80-56 120-34 40 22 80 54 120 40V64H0z\"/></svg>'); animation:waveMove 14s linear infinite;opacity:0.9;bottom:-6px}
+    @keyframes waveMove{0%{background-position:0 0}100%{background-position:700px 0}}
+
+    /* ========== Lightbox ========== */
+    .lightbox{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,20,40,0.65);z-index:9999;opacity:0;pointer-events:none;transition:opacity .28s}
+    .lightbox.open{opacity:1;pointer-events:auto}
+    .lightbox .content{max-width:92%;max-height:92%;border-radius:12px;overflow:hidden;box-shadow:0 30px 80px rgba(4,10,20,0.6);border:8px solid rgba(255,255,255,0.04)}
+    .lightbox img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+    .lightbox .close{position:absolute;top:20px;right:20px;padding:8px 10px;border-radius:8px;border:none;background:rgba(255,255,255,0.95);cursor:pointer;font-weight:700}
+
+    /* ========== Reveal helper ========== */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* ========== Footer ========== */
+    footer{max-width:1100px;margin:36px auto 80px auto;color:var(--muted);text-align:center}
+
+    /* small screens */
+    @media (max-width:640px){
+      .plane{width:76px;height:28px}
+      .avatar{width:120px;height:120px}
+      .proj img{height:120px}
+    }
+  </style>
+</head>
+<body>
+  <!-- background layers -->
+  <div class="bg-layer">
+    <div class="bg-gradient"></div>
+    <canvas id="particles" aria-hidden="true"></canvas>
+  </div>
+
+  <!-- header -->
+  <header class="sitebar" role="banner">
+    <div class="brand">
+      <div class="logo"><img src="fotodheila.jpg" alt="logo"></div>
+      <div class="info"><div class="name">Dheila Yosa Chintaka</div><div class="role">Ilmu Komputer — Universitas Negeri Medan</div></div>
+    </div>
+
+    <div style="display:flex;gap:12px;align-items:center">
+      <nav class="buttons" role="navigation" aria-label="Main">
+        <button class="nav-btn" data-target="home">Beranda</button>
+        <button class="nav-btn" data-target="about">Tentang</button>
+        <button class="nav-btn" data-target="certs">Sertifikat</button>
+        <button class="nav-btn" data-target="hobi">Hobi</button>
+        <button class="nav-btn" data-target="contact">Kontak</button>
+      </nav>
+
+      <div class="controls">
+        <label class="toggle" title="Matikan/Nyalakan partikel">
+          <input id="toggleParticles" type="checkbox" checked /> Partikel
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- main content -->
+  <main class="site-wrap">
+    <!-- HOME -->
+    <section id="home" class="page">
+      <div class="card reveal">
+        <div class="profile">
+          <div class="avatar"><img src="fotodheilaaa.jpg" alt="Foto Dheila"></div>
+          <h1 class="main">Halo! Nama saya Dheila</h1>
+          <p class="lead">Mahasiswa Ilmu Komputer. Saya mempunyai hobi yaitu travelling dan berenang. Selamat datang di portofolio saya.</p>
+          <div class="quick">
+            <a href="#about">Tentang</a>
+            <a href="#certs">Sertifikat</a>
+            <a href="#hobi">Hobi</a>
+          </div>
+        </div>
+
+        <aside class="meta">
+          <div class="card-mini">
+            <h4 style="margin:0 0 6px">Info Singkat</h4>
+            <div style="color:var(--muted)">Mahasiswa Ilmu Komputer semester awal. Baru belajar dasar pemrograman, senang mencoba hal baru, dan ingin terus berkembang.</div>
+          </div>
+
+          <div class="card-mini">
+            <h4 style="margin:0 0 6px">Keterampilan</h4>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag">Desain sederhana</span><span class="tag">Editing Video Ringan</span></div>
+          </div>
+
+          <div class="card-mini">
+            <h4 style="margin:0 0 6px">Kontak</h4>
+            <div style="color:var(--muted)">dheilayschintaka@gmail.com<br><a href="https://www.instagram.com/_dhelys_?igsh=d205N3AzMHNkNXg0&utm_source=qr" target="_blank" style="color:var(--deep-blue)">@_dheilys_</a></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="page">
+      <div class="card reveal">
+        <div>
+          <h2 style="margin-top:0;font-family: 'Playfair Display', serif">Tentang Saya</h2>
+          <p style="color:var(--muted)">Halo, saya Dheila Yosa Chintaka, mahasiswa semester awal Ilmu Komputer. Saat ini saya sedang belajar dasar-dasar pemrograman dan teknologi, sambil mencoba memahami dunia komputer sedikit demi sedikit. Saya senang mencoba hal baru dan ingin terus berkembang.</p>
+
+          <h3 style="margin-bottom:6px">Pendidikan</h3>
+          <ul style="color:var(--muted)">
+            <li>SD Negeri 1 Simeulue Timur</li>
+            <li>MTsS Arraudlatul Hasanah</li>
+            <li>SMA Negeri 1 Sinabang</li>
+            <li>Universitas Negeri Medan — Ilmu Komputer</li>
+          </ul>
+        </div>
+
+        <aside class="meta">
+          <div class="card-mini">
+            <h4 style="margin:0 0 6px">Minat</h4>
+            <div style="color:var(--muted)">Belajar dasar pemrograman, desain sederhana, dan eksplorasi teknologi baru.</div>
+          </div>
+
+          <div class="card-mini">
+            <h4 style="margin:0 0 6px">Hobi</h4>
+            <div style="color:var(--muted)">Travelling • Berenang • Fotografi</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="certs" class="page">
+      <div class="card reveal">
+        <div>
+          <h2 style="margin-top:0;font-family: 'Playfair Display', serif">Sertifikat</h2>
+          <p style="color:var(--muted)">Scroll ke bawah — sertifikat muncul satu per satu. Klik untuk memperbesar.</p>
+
+          <div class="projects" id="projects">
+            <div class="proj" data-img="sertifikat Dheila-2.jpg">
+              <img src="sertifikat Dheila-2.jpg" alt="Sertifikat 1">
+              <div style="padding:8px;color:var(--muted)">Sekretaris 17 Agustus</div>
+            </div>
+            <div class="proj" data-img="sertifikat Dheila-1.jpg">
+              <img src="sertifikat Dheila-1.jpg" alt="Sertifikat 2">
+              <div style="padding:8px;color:var(--muted)">Raudhah Computer Court</div>
+            </div>
+            <div class="proj" data-img="sertifikat Dheila-3.jpg">
+              <img src="sertifikat Dheila-3.jpg" alt="Sertifikat 3">
+              <div style="padding:8px;color:var(--muted)">Marching Band</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="meta">
+          <div class="card-mini">
+            <h4 style="margin:0 0 6px">Catatan</h4>
+            <div style="color:var(--muted)">click gambar untuk melihat lebih besar.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- HOBI (Travelling + Renang) -->
+    <section id="hobi" class="page">
+      <div class="card reveal" style="grid-template-columns:1fr;">
+        <div class="hobi-box">
+          <!-- Travelling -->
+          <div id="travelling" class="hobi-item reveal">
+            <div class="hobi-title">Travelling</div>
+            <div class="hobi-sub">Mencari inspirasi lewat perjalanan — pemandangan dan kultur yang menghidupkan ide.</div>
+
+            <!-- plane track -->
+            <div class="plane-wrap" aria-hidden="true">
+              <div class="plane-track">
+                <div class="plane" role="img" aria-label="Pesawat animasi">
+                  <!-- plane svg (slightly bold + glow) -->
+                  <svg viewBox="0 0 64 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="g1" x1="0" x2="1">
+                        <stop offset="0" stop-color="#a8e2ff"/>
+                        <stop offset="1" stop-color="#67bff5"/>
+                      </linearGradient>
+                      <filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                        <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                      </filter>
+                    </defs>
+                    <g filter="url(#fGlow)" class="glow">
+                      <path d="M2 18c6-2 8-7 18-7 6 0 18 3 24 4 3 .6 7 2 9 3 0 0-2-2-3-3-1-1-1-4 1-5 1-1 3-1 4 0 1 1 1 3 0 4s-6 6-9 7c-3 1-22 6-30 4-6-1-8-3-12-2z" fill="url(#g1)"/>
+                      <rect x="4" y="12" width="10" height="6" rx="2" fill="#EAF9FF" opacity="0.95"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Renang -->
+          <div id="renang" class="hobi-item reveal">
+            <div class="hobi-title">Renang</div>
+            <div class="hobi-sub">Bergerak di air membantu menyegarkan pikiran dan tubuh — ide baru muncul saat rileks.</div>
+
+            <!-- waves -->
+            <div class="wave-wrap" aria-hidden="true">
+              <div class="waves">
+                <div class="wave wave1"></div>
+                <div class="wave wave2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="page">
+      <div class="card reveal">
+        <div>
+          <h2 style="margin-top:0;font-family:'Playfair Display', serif">Kontak</h2>
+          <p style="color:var(--muted)">Tertarik berkolaborasi? Kirim email ke <a href="mailto:chintakadheila@gmail.com">chintakadheila@gmail.com</a> atau DM di Instagram <a href="https://www.instagram.com/_dheilys_" target="_blank">@_dheilys_</a>.</p>
+        </div>
+
+        <aside class="meta">
+          <div class="card-mini">
+            <h4 style="margin:0 0 6px">Lokasi</h4>
+            <div style="color:var(--muted)">Sinabang • Simeulue</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>© 2025 Dheila Yosa Chintaka</footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <div class="content"><img id="lightboxImg" src="" alt="Sertifikat besar"></div>
+    <button id="lightboxClose" class="close">Tutup ✕</button>
+  </div>
+
+  <!-- ========== Scripts ========== -->
+  <script>
+    /* Smooth nav scroll */
+    document.querySelectorAll('.nav-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const target = btn.dataset.target;
+        if(target){
+          const el = document.getElementById(target);
+          if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+    document.querySelectorAll('.quick a').forEach(a=>{
+      a.addEventListener('click',e=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').replace('#','');
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    /* Reveal on scroll for .reveal blocks */
+    const revealObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(ent=>{
+        if(ent.isIntersecting){
+          ent.target.classList.add('visible');
+        }
+      });
+    }, {threshold:0.16});
+    document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+    /* Staggered reveal for projects (certificates) */
+    const projEls = Array.from(document.querySelectorAll('.proj'));
+    const projObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const idx = projEls.indexOf(entry.target);
+          entry.target.style.transitionDelay = (idx * 0.18) + 's';
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {threshold:0.25});
+    projEls.forEach(p=>projObserver.observe(p));
+
+    /* Particles canvas (soft dots) */
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = innerWidth, H = canvas.height = innerHeight;
+    window.addEventListener('resize',()=>{W = canvas.width = innerWidth; H = canvas.height = innerHeight;});
+    function rnd(min,max){return Math.random()*(max-min)+min}
+    let parts = [];
+    function initParticles(){
+      parts = [];
+      for(let i=0;i<90;i++){
+        parts.push({x:rnd(0,W),y:rnd(0,H),r:rnd(0.6,3.2),vx:rnd(-0.2,0.2),vy:rnd(-0.06,0.06),a:rnd(0.04,0.28)});
+      }
+    }
+    initParticles();
+    let particlesOn = true;
+    document.getElementById('toggleParticles').addEventListener('change', e=>{
+      particlesOn = e.target.checked;
+    });
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      if(particlesOn){
+        for(const p of parts){
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(255,255,255,' + p.a + ')';
+          ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+          ctx.fill();
+          p.x += p.vx;
+          p.y += p.vy;
+          if(p.x < -10) p.x = W + 10;
+          if(p.x > W + 10) p.x = -10;
+          if(p.y < -10) p.y = H + 10;
+          if(p.y > H + 10) p.y = -10;
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    /* Lightbox for certificates */
+    const lightbox = document.getElementById('lightbox');
+    const lImg = document.getElementById('lightboxImg');
+    const lClose = document.getElementById('lightboxClose');
+    document.querySelectorAll('.proj').forEach(p=>{
+      p.addEventListener('click', ()=>{
+        const src = p.dataset.img || p.querySelector('img').src;
+        lImg.src = src;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden','false');
+      });
+    });
+    function closeLightbox(){ lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden','true'); lImg.src=''; }
+    lClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e=>{ if(e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeLightbox(); });
+
+    /* Accessibility: show focus outlines if using keyboard */
+    document.body.addEventListener('keydown', e=>{ if(e.key === 'Tab') document.body.classList.add('show-focus'); });
+
+    /* Touch feedback for nav */
+    document.querySelectorAll('.nav-btn').forEach(b=>{
+      b.addEventListener('touchstart', ()=>{ b.style.transform = 'translateY(-6px) scale(1.02)'; });
+      b.addEventListener('touchend', ()=>{ b.style.transform = ''; });
+    });
+
+    /* Ensure plane & waves animations run: no JS needed (CSS loops) */
+
+    /* Small safety: if window resized drastically, re-init particles */
+    window.addEventListener('orientationchange', ()=>{ initParticles(); });
+
+    /* Optional: reduce motion respect */
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(prefersReduced.matches) {
+      // stop heavy animations if user prefers reduced motion
+      document.querySelectorAll('.plane, .wave, #particles').forEach(el=>{
+        el.style.animationPlayState = 'paused';
+      });
+    }
+  </script>
+</body>
+</html>
